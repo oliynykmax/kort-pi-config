@@ -1,5 +1,5 @@
 ---
-name: init-agents
+name: init
 description: Create or update a concise, repository-specific AGENTS.md.
 ---
 

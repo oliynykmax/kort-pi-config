@@ -14,11 +14,11 @@ Run `/reload` in Pi, then `/usage`. This reports the Codex CLI account, which ma
 
 ## Optional: guided `AGENTS.md` setup
 
-Install the `init-agents` skill and run `/skill:init-agents [focus]`. It guides Pi to create or update the repository's `AGENTS.md` in at most 200 words, without a separate extension or pre-scan.
+Install the `init` skill and run `/skill:init [focus]`. It guides Pi to create or update the repository's `AGENTS.md` in at most 200 words, without a separate extension or pre-scan.
 
 ```bash
 mkdir -p ~/.pi/agent/skills
-cp -R kort-pi-config/skills/init-agents ~/.pi/agent/skills/
+cp -R kort-pi-config/skills/init ~/.pi/agent/skills/
 ```
 
 Run `/reload` in Pi to discover the skill.
