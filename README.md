@@ -16,12 +16,8 @@ Run `/reload` in Pi, then `/usage`. This reports the Codex CLI account, which ma
 
 Install individual extensions rather than copying the whole directory:
 
-- `model-favourites`: saved model lists via `/fav-add`, `/fav-list`, and `/fav-remove`. If you only need a shorter model picker, try Pi's built-in `/scoped-models` first.
-- `grill-me`: an opt-in questioning workflow. Skip it if you already have the `grill-me` skill.
 - `init-agents`: generates an `AGENTS.md` for a project; install only if you want that workflow.
 - `plan-mode` and `todo`: older, optional workflows that both register `/todos`. Prefer the current examples supplied with your Pi release, and pick one.
-- `kilo-free-provider`: a legacy static catalog; verify advertised models and pricing before use.
-- `skills-marketplace`: legacy optional manager; it checks remote repositories at startup. Prefer installing trusted skills selectively with Pi's native skills support.
 
 Retired extensions: use `/name` instead of `session-name`, `/compact` or automatic compaction instead of `trigger-compact`, and Pi's built-in OpenRouter/OpenCode providers instead of the old provider shims. Update a package-managed Pi through its package manager rather than the old `self-update` plugin.
 
