@@ -12,12 +12,9 @@ cp kort-pi-config/extensions/codex-usage.ts ~/.pi/agent/extensions/
 
 Run `/reload` in Pi, then `/usage`. This reports the Codex CLI account, which may differ from Pi's provider account.
 
-## Optional extensions
+## Optional: guided `AGENTS.md` setup
 
-Install individual extensions rather than copying the whole directory:
-
-- `init-agents`: generates an `AGENTS.md` for a project; install only if you want that workflow.
-- `plan-mode` and `todo`: older, optional workflows that both register `/todos`. Prefer the current examples supplied with your Pi release, and pick one.
+Install `extensions/init-agents.ts` separately if you want `/init [focus]`. It scans project files for the stack, package manager, development commands, and CI, asks about missing details, then starts a model turn to create or update the repository's `AGENTS.md`.
 
 Retired extensions: use `/name` instead of `session-name`, `/compact` or automatic compaction instead of `trigger-compact`, and Pi's built-in OpenRouter/OpenCode providers instead of the old provider shims. Update a package-managed Pi through its package manager rather than the old `self-update` plugin.
 
