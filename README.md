@@ -1,52 +1,30 @@
 # kort-pi-config
 
-## One-line prompt for an LLM (for installing this config)
+## Recommended: Codex subscription usage
 
-Copy and send this to your LLM:
-
-```text
-Install pi extensions from https://github.com/oliynykmax/kort-pi-config: clone the repo, copy extensions/ into ~/.pi/agent/extensions/, and restart pi.
-```
-
-## One-line prompt for an LLM (for repo owner updates)
-
-Use this only for maintaining this repo:
-
-```text
-Sync my local pi extensions to https://github.com/oliynykmax/kort-pi-config by running /home/kort/kort-pi-config/scripts/sync-extensions.sh, check for secrets, then commit and push.
-```
-
-## Extensions in this config
-
-- init-agents
-- openrouter-provider
-- plan-mode
-- self-update
-- session-name
-- todo
-- trigger-compact
-
-## Manual install
-
-1. Clone:
+`/usage` shows remaining quota and reset times for the active Codex CLI account. It requires `codex` on `PATH` and a Codex subscription login. It does not read credentials or make a model request.
 
 ```bash
 git clone https://github.com/oliynykmax/kort-pi-config.git
-```
-
-2. Copy extensions to pi:
-
-```bash
 mkdir -p ~/.pi/agent/extensions
-rsync -a kort-pi-config/extensions/ ~/.pi/agent/extensions/
+cp kort-pi-config/extensions/codex-usage.ts ~/.pi/agent/extensions/
 ```
 
-3. Restart pi.
+Run `/reload` in Pi, then `/usage`. This reports the Codex CLI account, which may differ from Pi's provider account.
 
-## Publish local extension changes
+## Optional extensions
 
-After editing local extensions in `~/.pi/agent/extensions`, run:
+Install individual extensions rather than copying the whole directory:
 
-```bash
-/home/kort/kort-pi-config/scripts/sync-extensions.sh
-```
+- `model-favourites`: saved model lists via `/fav-add`, `/fav-list`, and `/fav-remove`. If you only need a shorter model picker, try Pi's built-in `/scoped-models` first.
+- `grill-me`: an opt-in questioning workflow. Skip it if you already have the `grill-me` skill.
+- `init-agents`: generates an `AGENTS.md` for a project; install only if you want that workflow.
+- `plan-mode` and `todo`: older, optional workflows that both register `/todos`. Prefer the current examples supplied with your Pi release, and pick one.
+- `kilo-free-provider`: a legacy static catalog; verify advertised models and pricing before use.
+- `skills-marketplace`: legacy optional manager; it checks remote repositories at startup. Prefer installing trusted skills selectively with Pi's native skills support.
+
+Retired extensions: use `/name` instead of `session-name`, `/compact` or automatic compaction instead of `trigger-compact`, and Pi's built-in OpenRouter/OpenCode providers instead of the old provider shims. Update a package-managed Pi through its package manager rather than the old `self-update` plugin.
+
+## Publishing
+
+The scripts under `scripts/` are full mirror operations and use `rsync --delete`. Do not push-sync a selectively installed directory: it would remove all uninstalled extensions from the repository. Review the mirror diff before publishing.
