@@ -14,7 +14,14 @@ Run `/reload` in Pi, then `/usage`. This reports the Codex CLI account, which ma
 
 ## Optional: guided `AGENTS.md` setup
 
-Install `extensions/init-agents.ts` separately if you want `/init [focus]`. It scans project files for the stack, package manager, development commands, and CI, asks about missing details, then starts a model turn to create or update the repository's `AGENTS.md`.
+Install the `init-agents` skill and run `/skill:init-agents [focus]`. It guides Pi to create or update the repository's `AGENTS.md` in at most 200 words, without a separate extension or pre-scan.
+
+```bash
+mkdir -p ~/.pi/agent/skills
+cp -R kort-pi-config/skills/init-agents ~/.pi/agent/skills/
+```
+
+Run `/reload` in Pi to discover the skill.
 
 Retired extensions: use `/name` instead of `session-name`, `/compact` or automatic compaction instead of `trigger-compact`, and Pi's built-in OpenRouter/OpenCode providers instead of the old provider shims. Update a package-managed Pi through its package manager rather than the old `self-update` plugin.
 
