@@ -12,6 +12,29 @@ cp kort-pi-config/extensions/codex-usage.ts ~/.pi/agent/extensions/
 
 Run `/reload` in Pi, then `/usage`. This reports the Codex CLI account, which may differ from Pi's provider account.
 
+## Optional: Pi Buddy for Telegram
+
+[`pi-buddy.ts`](extensions/pi-buddy.ts) adapts [Mario Zechner's pi-telegram](https://github.com/badlogic/pi-telegram) to use Telegram Rich Messages for streaming and final replies, with plain-text fallback. Install it with:
+
+```bash
+mkdir -p ~/.pi/agent/extensions
+cp kort-pi-config/extensions/pi-buddy.ts ~/.pi/agent/extensions/
+```
+
+Run `/reload`, then `/telegram-connect` in the Pi session you want to use from Telegram. `/telegram-disconnect` releases the bot so another session can connect. Pi Buddy uses that session's current tools, model, and working directory; this is not a filesystem sandbox.
+
+This extension requires an existing Telegram bot, `flock`, and `fnox` backed by OpenBao. The token must be available as `PI_BUDDY_TELEGRAM_BOT_TOKEN`. Supply a private `telegram.json` in `~/Work/pi-buddy/state/` (or `$PI_BUDDY_STATE_DIR`) with the verified `allowedUserId`, `botId`, `botUsername` (no `@`), and `lastUpdateId` cursor. Pairing is deliberately not automatic: obtain the bot identity from Telegram's `getMe` and the owner ID and update cursor from a verified DM. Never put the token in `telegram.json`. Existing Pi Buddy installations can keep their private state unchanged.
+
+## Optional: local Basic Memory
+
+With Basic Memory installed and a `main` project configured, register its local MCP server:
+
+```bash
+pi mcp add basic-memory --exposure codemode -- basic-memory mcp --project main
+```
+
+Use the executable's absolute path if it isn't on Pi's `PATH`. If Code Mode isn't enabled, add `"+codemode"` to `defaultTools` in `~/.pi/agent/settings.json`, preserving any existing entries. Run `/reload`.
+
 ## Optional: Exa web search and page fetching
 
 ```bash
