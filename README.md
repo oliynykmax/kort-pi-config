@@ -23,6 +23,8 @@ cp kort-pi-config/extensions/pi-buddy.ts ~/.pi/agent/extensions/
 
 Run `/reload`, then `/telegram-connect` in the Pi session you want to use from Telegram. `/telegram-disconnect` releases the bot so another session can connect. Pi Buddy uses that session's current tools, model, and working directory; this is not a filesystem sandbox.
 
+Send a photo, text/log/CSV file, XLSX workbook, or PDF with a caption. Pi gets a bounded excerpt for supported documents and can use the original if needed. XLSX excerpts require `python3`; PDF text and first-page previews use Poppler (`pdftotext` and `pdftoppm`). Scanned PDFs don't get OCR. Ask Pi to send a generated artifact: it sends the original file and, for supported images, PDFs, and Markdown reports, an inline preview when available.
+
 This extension requires an existing Telegram bot, `flock`, and `fnox` backed by OpenBao. The token must be available as `PI_BUDDY_TELEGRAM_BOT_TOKEN`. Supply a private `telegram.json` in `~/Work/pi-buddy/state/` (or `$PI_BUDDY_STATE_DIR`) with the verified `allowedUserId`, `botId`, `botUsername` (no `@`), and `lastUpdateId` cursor. Pairing is deliberately not automatic: obtain the bot identity from Telegram's `getMe` and the owner ID and update cursor from a verified DM. Never put the token in `telegram.json`. Existing Pi Buddy installations can keep their private state unchanged.
 
 ## Optional: local Basic Memory
